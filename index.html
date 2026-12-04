@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090E" />
+  <title>Zakafi — Creator Support &amp; Contact Hub</title>
+  <!-- Favicon SVG mandiri agar tidak pernah broken di GitHub Pages -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230EA5E9'/%3E%3Cstop offset='100%25' stop-color='%236366F1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='34'%3EZ%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ig-gradient: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      --tg-gradient: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%);
+      --tt-gradient: linear-gradient(135deg, #111111 0%, #262626 100%);
+      --wa-gradient: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      --project-gradient: linear-gradient(135deg, #10b981 0%, #0ea5e9 100%);
+      --project-tt-gradient: linear-gradient(135deg, #34d399 0%, #ec4899 100%);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Swiss Light Theme + Liquid Glass */
+    html[data-theme="light"] {
+      --bg-page: #EEF1F6;
+      --bg-card: rgba(255, 255, 255, 0.78);
+      --bg-card-subtle: rgba(248, 250, 252, 0.72);
+      --bg-input: rgba(241, 245, 249, 0.88);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-color: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.15);
+      --glass-specular: rgba(255, 255, 255, 0.95);
+      --accent: #0F172A;
+      --accent-contrast: #FFFFFF;
+      --chip-bg: rgba(14, 165, 233, 0.12);
+      --chip-text: #0369A1;
+      --shadow-card: 0 10px 30px -8px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-pill: rgba(15, 23, 42, 0.08);
+      --aurora-opacity: 0.35;
+    }
+
+    /* Aurora Dark Theme + Liquid Glass */
+    html[data-theme="dark"] {
+      --bg-page: #07090E;
+      --bg-card: rgba(17, 23, 36, 0.72);
+      --bg-card-subtle: rgba(25, 33, 50, 0.62);
+      --bg-input: rgba(11, 15, 25, 0.82);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border-color: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --glass-specular: rgba(255, 255, 255, 0.16);
+      --accent: #38BDF8;
+      --accent-contrast: #06101D;
+      --chip-bg: rgba(56, 189, 248, 0.14);
+      --chip-text: #7DD3FC;
+      --shadow-card: 0 18px 42px -12px rgba(0, 0, 0, 0.62);
+      --glass-bg: rgba(18, 25, 40, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-pill: rgba(56, 189, 248, 0.20);
+      --aurora-opacity: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #07090E;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px));
+      position: relative;
+      overflow-x: hidden;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    /* Ambient Liquid Aurora Glow */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--aurora-opacity);
+      transition: opacity 0.4s ease;
+      background:
+        radial-gradient(circle at 14% 10%, rgba(56, 189, 248, 0.20), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(129, 140, 248, 0.18), transparent 46%),
+        radial-gradient(circle at 50% 82%, rgba(45, 212, 191, 0.14), transparent 52%);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 18px 16px 24px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 26px 24px 32px;
+      }
+    }
+
+    /* Liquid Glass Surface Mixin */
+    .top-header,
+    .hero-block,
+    .bento-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card), inset 0 1px 0 var(--glass-specular);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+    }
+
+    /* Header */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 18px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .monogram-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #0EA5E9, #6366F1);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.04em;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .theme-btn.active {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14), inset 0 1px 0 var(--glass-specular);
+    }
+
+    /* Hero Block */
+    .hero-block {
+      border-radius: var(--radius-xl);
+      padding: 24px 22px;
+      margin-bottom: 22px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--chip-text);
+      background: var(--chip-bg);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-block h2 {
+      font-family: var(--font-display);
+      font-size: clamp(25px, 4.8vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero-block p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      max-width: 62ch;
+      margin-bottom: 16px;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .info-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Section Header */
+    .section-block {
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .section-heading h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-heading span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Bento Card Base */
+    .bento-card {
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* QRIS Section */
+    .qris-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 680px) {
+      .qris-layout {
+        grid-template-columns: 248px 1fr;
+      }
+    }
+
+    .qris-frame {
+      position: relative;
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+      margin: 0 auto;
+      width: 100%;
+      max-width: 248px;
+    }
+
+    .corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: #0EA5E9;
+      border-style: solid;
+      pointer-events: none;
+    }
+    .corner.tl { top: 7px; left: 7px; border-width: 3px 0 0 3px; border-top-left-radius: 6px; }
+    .corner.tr { top: 7px; right: 7px; border-width: 3px 3px 0 0; border-top-right-radius: 6px; }
+    .corner.bl { bottom: 7px; left: 7px; border-width: 0 0 3px 3px; border-bottom-left-radius: 6px; }
+    .corner.br { bottom: 7px; right: 7px; border-width: 0 3px 3px 0; border-bottom-right-radius: 6px; }
+
+    .qris-badge-top {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #0F172A;
+      margin-bottom: 6px;
+    }
+
+    #qrisCanvas {
+      width: 212px;
+      height: 212px;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .qris-details {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .merchant-box {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+    }
+
+    .merchant-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .merchant-name {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .merchant-nmid {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nmid-copy-btn {
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      border: none;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .qris-helper-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .qris-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+      flex: 1 1 auto;
+    }
+
+    .btn-primary:active,
+    .btn-secondary:active,
+    .btn-ig:active,
+    .btn-tg:active,
+    .btn-tt:active,
+    .btn-wa:active,
+    .btn-project:active,
+    .btn-project-tt:active,
+    .btn-copy-mini:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex: 1 1 auto;
+    }
+
+    /* Grid 2 Kolom Seimbang (Sosmed & Project) */
+    .social-grid,
+    .project-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .social-grid,
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    .social-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px;
+    }
+
+    .social-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .social-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .icon-ig { background: var(--ig-gradient); }
+    .icon-tg { background: var(--tg-gradient); }
+    .icon-tt { background: var(--tt-gradient); border: 1px solid rgba(255, 255, 255, 0.16); }
+    .icon-wa { background: var(--wa-gradient); }
+    .icon-project { background: var(--project-gradient); }
+    .icon-project-tt { background: var(--project-tt-gradient); }
+
+    .social-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .social-platform {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .social-handle {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      word-break: break-word;
+      margin: 1px 0 4px;
+    }
+
+    .social-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .social-action-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ig, .btn-tg, .btn-tt, .btn-wa, .btn-project, .btn-project-tt {
+      flex: 1;
+      color: #FFFFFF;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-ig { background: var(--ig-gradient); }
+    .btn-tg { background: var(--tg-gradient); }
+    .btn-tt { background: var(--tt-gradient); border: 1px solid rgba(255, 255, 255, 0.16); }
+    .btn-wa { background: var(--wa-gradient); }
+    .btn-project { background: var(--project-gradient); color: #031B15; font-weight: 800; }
+    .btn-project-tt { background: var(--project-tt-gradient); color: #090D16; font-weight: 800; }
+
+    .btn-copy-mini {
+      background: var(--bg-card-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 11px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Project Card Specific */
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px;
+    }
+
+    .project-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .project-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .project-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--chip-text);
+      background: var(--chip-bg);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .project-url-preview {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 8px 11px;
+      word-break: break-all;
+    }
+
+    /* Feedback / Saran & Komplain */
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .topic-pill {
+      background: var(--bg-card-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .topic-pill.active {
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      border-color: currentColor;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 11px 13px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .wa-preview-box {
+      background: var(--bg-card-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .wa-preview-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .wa-preview-text {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      white-space: pre-line;
+    }
+
+    /* Disclaimer & Footer */
+    .disclaimer-box {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 4px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .site-footer strong {
+      color: var(--text-primary);
+    }
+
+    /* Liquid Glass Bottom Dock */
+    .liquid-dock-wrapper {
+      position: fixed;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      width: min(440px, calc(100% - 24px));
+    }
+
+    .liquid-dock {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 5px;
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.32),
+        inset 0 1px 0 var(--glass-specular);
+      user-select: none;
+    }
+
+    .liquid-pill {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: calc((100% - 10px) / 4);
+      height: calc(100% - 10px);
+      background: var(--glass-pill);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-specular);
+      border-radius: 999px;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .dock-item {
+      position: relative;
+      z-index: 2;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: color 0.22s ease, transform 0.15s ease;
+    }
+
+    .dock-item.active {
+      color: var(--text-primary);
+    }
+
+    .dock-item:active {
+      transform: scale(0.95);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translate(-50%, -120%);
+      z-index: 120;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-card), inset 0 1px 0 var(--glass-specular);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite">Tersalin ke clipboard</div>
+
+  <main class="container">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="monogram-logo" aria-hidden="true">Z</div>
+        <div class="brand-text">
+          <h1>Zakafi</h1>
+          <span>Creator Support &amp; Contact Hub</span>
+        </div>
+      </div>
+
+      <div class="theme-switcher" role="group" aria-label="Pengaturan Tema">
+        <button type="button" class="theme-btn active" id="btnThemeDark" data-theme-target="dark">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          Dark
+        </button>
+        <button type="button" class="theme-btn" id="btnThemeLight" data-theme-target="light">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          Light
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Block -->
+    <section class="hero-block">
+      <div class="hero-eyebrow">Official Creator Hub</div>
+      <h2>Dukung Karya, Terhubung &amp; Jelajahi Project Zakafi</h2>
+      <p>
+        Satu pintu resmi untuk dukungan kreator via QRIS instan, akses kanal media sosial terverifikasi, eksplorasi rilis digital, serta pengiriman saran langsung ke WhatsApp.
+      </p>
+      <div class="hero-chips">
+        <span class="info-chip">⚡ QRIS Semua E-Wallet &amp; M-Banking</span>
+        <span class="info-chip">🛡️ Akun Resmi Terverifikasi</span>
+        <span class="info-chip">💬 Respon Cepat via WhatsApp</span>
+      </div>
+    </section>
+
+    <!-- Section 1: QRIS Support -->
+    <section id="section-qris" class="section-block" data-dock-index="0">
+      <div class="section-heading">
+        <h3>Dukungan QRIS</h3>
+        <span>Scan atau Unduh</span>
+      </div>
+
+      <div class="bento-card">
+        <div class="qris-layout">
+          <div class="qris-frame">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+            <div class="qris-badge-top">QRIS SUPPORT</div>
+            <canvas id="qrisCanvas" width="424" height="424" aria-label="Kode QRIS Zakafi"></canvas>
+          </div>
+
+          <div class="qris-details">
+            <div class="merchant-box">
+              <div class="merchant-label">Nama Merchant Resmi</div>
+              <div class="merchant-name" id="merchantNameText">ZAKAFI CREATIVE STUDIO</div>
+              <div class="merchant-nmid">
+                <span>NMID: <strong id="merchantNmidText">ID1026001948271</strong></span>
+                <button type="button" class="nmid-copy-btn" id="btnCopyNmid">Salin NMID</button>
+              </div>
+            </div>
+
+            <p class="qris-helper-text">
+              Dapat dipindai menggunakan GoPay, OVO, DANA, ShopeePay, LinkAja, maupun seluruh aplikasi Mobile Banking berlogo QRIS.
+            </p>
+
+            <div class="qris-actions">
+              <button type="button" class="btn-primary" id="btnDownloadQris">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Unduh Kartu QRIS
+              </button>
+              <button type="button" class="btn-secondary" id="btnCopyMerchant">
+                Salin Nama Merchant
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Social Media -->
+    <section id="section-social" class="section-block" data-dock-index="1">
+      <div class="section-heading">
+        <h3>Kanal Resmi &amp; Kontak</h3>
+        <span>4 Platform Aktif</span>
+      </div>
+
+      <div class="social-grid">
+        <!-- Instagram -->
+        <article class="bento-card social-card">
+          <div class="social-top">
+            <div class="social-icon-box icon-ig" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </div>
+            <div class="social-meta">
+              <div class="social-platform">Instagram</div>
+              <div class="social-handle" id="handleIg">@zakafi.id</div>
+              <p class="social-desc">Update visual harian, behind-the-scenes karya, dan pengumuman rilis terbaru.</p>
+            </div>
+          </div>
+          <div class="social-action-row">
+            <a id="linkIg" href="https://instagram.com/zakafi.id" target="_blank" rel="noopener noreferrer" class="btn-ig">Buka Instagram</a>
+            <button type="button" class="btn-copy-mini" data-copy-target="@zakafi.id">Salin</button>
+          </div>
+        </article>
+
+        <!-- Telegram -->
+        <article class="bento-card social-card">
+          <div class="social-top">
+            <div class="social-icon-box icon-tg" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </div>
+            <div class="social-meta">
+              <div class="social-platform">Telegram Channel</div>
+              <div class="social-handle" id="handleTg">t.me/zakafihub</div>
+              <p class="social-desc">Berbagi file aset, catatan teknis, diskusi komunitas, dan info cepat tanpa algoritma.</p>
+            </div>
+          </div>
+          <div class="social-action-row">
+            <a id="linkTg" href="https://t.me/zakafihub" target="_blank" rel="noopener noreferrer" class="btn-tg">Gabung Telegram</a>
+            <button type="button" class="btn-copy-mini" data-copy-target="https://t.me/zakafihub">Salin</button>
+          </div>
+        </article>
+
+        <!-- TikTok -->
+        <article class="bento-card social-card">
+          <div class="social-top">
+            <div class="social-icon-box icon-tt" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            </div>
+            <div class="social-meta">
+              <div class="social-platform">TikTok</div>
+              <div class="social-handle" id="handleTt">@zakafi.studio</div>
+              <p class="social-desc">Konten video pendek, showcase UI/UX, dan tips produktivitas digital.</p>
+            </div>
+          </div>
+          <div class="social-action-row">
+            <a id="linkTt" href="https://tiktok.com/@zakafi.studio" target="_blank" rel="noopener noreferrer" class="btn-tt">Tonton di TikTok</a>
+            <button type="button" class="btn-copy-mini" data-copy-target="@zakafi.studio">Salin</button>
+          </div>
+        </article>
+
+        <!-- WhatsApp -->
+        <article class="bento-card social-card">
+          <div class="social-top">
+            <div class="social-icon-box icon-wa" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div class="social-meta">
+              <div class="social-platform">WhatsApp Direct</div>
+              <div class="social-handle" id="handleWa">+62 812-3456-7890</div>
+              <p class="social-desc">Kontak langsung untuk kerja sama bisnis, komisi project, atau pertanyaan mendesak.</p>
+            </div>
+          </div>
+          <div class="social-action-row">
+            <a id="linkWa" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="btn-wa">Chat WhatsApp</a>
+            <button type="button" class="btn-copy-mini" id="btnCopyWa" data-copy-target="+62 812-3456-7890">Salin</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: Featured Projects -->
+    <section id="section-projects" class="section-block" data-dock-index="2">
+      <div class="section-heading">
+        <h3>Project &amp; Karya Pilihan</h3>
+        <span>Rilis Aktif</span>
+      </div>
+
+      <div class="project-grid">
+        <!-- Project 1 -->
+        <article class="bento-card project-card">
+          <div class="project-card-body">
+            <div class="social-top">
+              <div class="social-icon-box icon-project" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </div>
+              <div class="social-meta">
+                <div class="social-platform">Web App &amp; Tools</div>
+                <div class="social-handle">Zakafi Digital Kit</div>
+                <p class="social-desc">Kumpulan utilitas web ringan, preset desain antarmuka, dan template produktivitas gratis.</p>
+                <div class="project-badges">
+                  <span class="project-tag">Open Access</span>
+                  <span class="project-tag">Liquid UI</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-url-preview">https://github.com/zakafi</div>
+          </div>
+          <div class="social-action-row">
+            <a href="https://github.com/zakafi" target="_blank" rel="noopener noreferrer" class="btn-project">Buka Project</a>
+            <button type="button" class="btn-copy-mini" data-copy-target="https://github.com/zakafi">Salin</button>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="bento-card project-card">
+          <div class="project-card-body">
+            <div class="social-top">
+              <div class="social-icon-box icon-project-tt" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              </div>
+              <div class="social-meta">
+                <div class="social-platform">Creator Showcase</div>
+                <div class="social-handle">Series Konten &amp; Arsip</div>
+                <p class="social-desc">Kurasi seri video pendek, studi kasus desain, dan dokumentasi eksperimen kreatif.</p>
+                <div class="project-badges">
+                  <span class="project-tag">Video Series</span>
+                  <span class="project-tag">Updated</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-url-preview">https://tiktok.com/@zakafi.studio</div>
+          </div>
+          <div class="social-action-row">
+            <a href="https://tiktok.com/@zakafi.studio" target="_blank" rel="noopener noreferrer" class="btn-project-tt">Lihat Showcase</a>
+            <button type="button" class="btn-copy-mini" data-copy-target="https://tiktok.com/@zakafi.studio">Salin</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: Saran & Komplain -->
+    <section id="section-feedback" class="section-block" data-dock-index="3">
+      <div class="section-heading">
+        <h3>Saran &amp; Komplain</h3>
+        <span>Kirim Cepat ke WA</span>
+      </div>
+
+      <div class="bento-card">
+        <div class="form-group">
+          <span class="form-label">Pilih Topik Pesan</span>
+          <div class="topic-pills" id="topicPills">
+            <button type="button" class="topic-pill active" data-topic="Saran Konten">Saran Konten</button>
+            <button type="button" class="topic-pill" data-topic="Kolaborasi / Bisnis">Kolaborasi / Bisnis</button>
+            <button type="button" class="topic-pill" data-topic="Laporan Bug / Komplain">Laporan Bug / Komplain</button>
+            <button type="button" class="topic-pill" data-topic="Pertanyaan Umum">Pertanyaan Umum</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="senderName">Nama / Panggilan Anda</label>
+          <input type="text" id="senderName" class="form-input" placeholder="Contoh: Raka dari Surabaya" maxlength="60" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="senderMessage">Isi Pesan / Masukan</label>
+          <textarea id="senderMessage" class="form-textarea" placeholder="Tuliskan saran, ide konten, atau kendala yang Anda temui..."></textarea>
+        </div>
+
+        <div class="wa-preview-box">
+          <div class="wa-preview-title">Pratinjau Format WhatsApp</div>
+          <div class="wa-preview-text" id="waPreviewText"></div>
+        </div>
+
+        <button type="button" class="btn-wa" id="btnSendWaFeedback" style="width: 100%; padding: 13px 16px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Kirim Pesan via WhatsApp
+        </button>
+      </div>
+    </section>
+
+    <!-- Disclaimer & Footer -->
+    <div class="disclaimer-box">
+      <strong>Catatan Keamanan:</strong> Pastikan hanya bertransaksi atau menghubungi kontak yang tercantum di halaman resmi ini. Seluruh dukungan QRIS bersifat sukarela untuk mendukung pengembangan karya dan operasional konten.
+    </div>
+
+    <footer class="site-footer">
+      <span>&copy; <span id="yearNow">2026</span> <strong>Zakafi</strong>. All rights reserved.</span>
+      <span>Built with Liquid Glass UI</span>
+    </footer>
+  </main>
+
+  <!-- Liquid Glass Bottom Dock -->
+  <nav class="liquid-dock-wrapper" aria-label="Navigasi Cepat">
+    <div class="liquid-dock" id="liquidDock">
+      <div class="liquid-pill" id="liquidPill"></div>
+
+      <button type="button" class="dock-item active" data-target="section-qris" data-index="0">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>QRIS</span>
+      </button>
+
+      <button type="button" class="dock-item" data-target="section-social" data-index="1">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Sosmed</span>
+      </button>
+
+      <button type="button" class="dock-item" data-target="section-projects" data-index="2">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span>Project</span>
+      </button>
+
+      <button type="button" class="dock-item" data-target="section-feedback" data-index="3">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Saran</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         1. KONFIGURASI UTAMA (Silakan ubah sesuai data asli Anda)
+         ========================================================= */
+      const SITE_CONFIG = {
+        merchantName: "ZAKAFI CREATIVE STUDIO",
+        merchantNmid: "ID1026001948271",
+        // Isi dengan path gambar QRIS asli jika ada (misal "./qris.png"), atau biarkan "" untuk QRIS otomatis
+        customQrisImage: "",
+        whatsappNumber: "6281234567890", // Format internasional tanpa +
+        whatsappDisplay: "+62 812-3456-7890",
+        instagramUrl: "https://instagram.com/zakafi.id",
+        telegramUrl: "https://t.me/zakafihub",
+        tiktokUrl: "https://tiktok.com/@zakafi.studio"
+      };
+
+      /* =========================================================
+         2. HELPER AMAN (Anti-Error di semua browser & GitHub Pages)
+         ========================================================= */
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(key, val) {
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {
+          /* Abaikan jika mode private/iframe memblokir storage */
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        const toastEl = document.getElementById("toast");
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2200);
+      }
+
+      function copyText(text, successLabel) {
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successLabel || "Berhasil disalin!");
+          }).catch(function () {
+            fallbackCopy(text, successLabel);
+          });
+        } else {
+          fallbackCopy(text, successLabel);
+        }
+      }
+
+      function fallbackCopy(text, successLabel) {
+        try {
+          const tempInput = document.createElement("textarea");
+          tempInput.value = text;
+          tempInput.style.position = "fixed";
+          tempInput.style.opacity = "0";
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+          showToast(successLabel || "Berhasil disalin!");
+        } catch (e) {
+          showToast("Gagal menyalin teks");
+        }
+      }
+
+      /* =========================================================
+         3. PENGATURAN TEMA (Dark Aurora / Swiss Light)
+         ========================================================= */
+      function applyTheme(theme) {
+        const validTheme = theme === "light" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", validTheme);
+        document.documentElement.style.backgroundColor = validTheme === "dark" ? "#07090E" : "#EEF1F6";
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute("content", validTheme === "dark" ? "#07090E" : "#EEF1F6");
+        }
+
+        const btnDark = document.getElementById("btnThemeDark");
+        const btnLight = document.getElementById("btnThemeLight");
+        if (btnDark && btnLight) {
+          btnDark.classList.toggle("active", validTheme === "dark");
+          btnLight.classList.toggle("active", validTheme === "light");
+        }
+        safeSetStorage("zakafi_theme", validTheme);
+      }
+
+      /* =========================================================
+         4. GENERATOR KANVAS QRIS (Tajam & Anti Broken Image)
+         ========================================================= */
+      function renderQrisCanvas() {
+        const canvas = document.getElementById("qrisCanvas");
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext("2d");
+        const size = canvas.width; // 424
+
+        // Jika pengguna menyediakan gambar QRIS asli di SITE_CONFIG.customQrisImage
+        if (SITE_CONFIG.customQrisImage) {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = function () {
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, size, size);
+            ctx.drawImage(img, 0, 0, size, size);
+          };
+          img.onerror = function () {
+            drawProceduralQris(ctx, size);
+          };
+          img.src = SITE_CONFIG.customQrisImage;
+          return;
+        }
+
+        drawProceduralQris(ctx, size);
+      }
+
+      function drawProceduralQris(ctx, size) {
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, size, size);
+
+        const modules = 29;
+        const margin = 18;
+        const cellSize = (size - margin * 2) / modules;
+
+        // Seed deterministik dari NMID agar pola konsisten
+        let seed = 0;
+        const seedStr = SITE_CONFIG.merchantNmid + SITE_CONFIG.merchantName;
+        for (let i = 0; i < seedStr.length; i++) {
+          seed = ((seed << 5) - seed + seedStr.charCodeAt(i)) | 0;
+        }
+        function nextRand() {
+          seed = (seed * 1664525 + 1013904223) | 0;
+          return ((seed >>> 0) % 100) / 100;
+        }
+
+        function isFinderZone(r, c) {
+          if (r < 8 && c < 8) return true;
+          if (r < 8 && c >= modules - 8) return true;
+          if (r >= modules - 8 && c < 8) return true;
+          return false;
+        }
+
+        function isCenterBadgeZone(r, c) {
+          const mid = Math.floor(modules / 2);
+          return Math.abs(r - mid) <= 3 && Math.abs(c - mid) <= 4;
+        }
+
+        ctx.fillStyle = "#0F172A";
+        for (let r = 0; r < modules; r++) {
+          for (let c = 0; c < modules; c++) {
+            if (isFinderZone(r, c) || isCenterBadgeZone(r, c)) continue;
+            const isTiming = (r === 6 && c % 2 === 0) || (c === 6 && r % 2 === 0);
+            if (isTiming || nextRand() > 0.48) {
+              const x = margin + c * cellSize;
+              const y = margin + r * cellSize;
+              ctx.beginPath();
+              ctx.roundRect(x + 0.6, y + 0.6, cellSize - 1.2, cellSize - 1.2, 2.5);
+              ctx.fill();
+            }
+          }
+        }
+
+        // Gambar 3 Finder Pattern (Sudut QR)
+        function drawFinder(startR, startC) {
+          const x = margin + startC * cellSize;
+          const y = margin + startR * cellSize;
+          const outer = 7 * cellSize;
+          const middle = 5 * cellSize;
+          const inner = 3 * cellSize;
+
+          ctx.fillStyle = "#0F172A";
+          ctx.beginPath();
+          ctx.roundRect(x, y, outer, outer, 8);
+          ctx.fill();
+
+          ctx.fillStyle = "#FFFFFF";
+          ctx.beginPath();
+          ctx.roundRect(x + cellSize, y + cellSize, middle, middle, 5);
+          ctx.fill();
+
+          ctx.fillStyle = "#0F172A";
+          ctx.beginPath();
+          ctx.roundRect(x + cellSize * 2, y + cellSize * 2, inner, inner, 4);
+          ctx.fill();
+        }
+
+        drawFinder(0, 0);
+        drawFinder(0, modules - 7);
+        drawFinder(modules - 7, 0);
+
+        // Badge Tengah "QRIS"
+        const badgeW = cellSize * 9.2;
+        const badgeH = cellSize * 4.4;
+        const bx = (size - badgeW) / 2;
+        const by = (size - badgeH) / 2;
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.roundRect(bx, by, badgeW, badgeH, 10);
+        ctx.fill();
+
+        ctx.strokeStyle = "#0EA5E9";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "800 22px Outfit, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("QRIS", size / 2, size / 2 + 1);
+      }
+
+      function downloadQrisCard() {
+        const srcCanvas = document.getElementById("qrisCanvas");
+        if (!srcCanvas) return;
+
+        const out = document.createElement("canvas");
+        out.width = 640;
+        out.height = 800;
+        const ctx = out.getContext("2d");
+
+        // Kartu Putih Bersih
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, out.width, out.height);
+
+        // Header Accent
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "800 28px Outfit, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("QRIS OFFICIAL SUPPORT", out.width / 2, 68);
+
+        ctx.fillStyle = "#0EA5E9";
+        ctx.font = "700 20px Plus Jakarta Sans, sans-serif";
+        ctx.fillText(SITE_CONFIG.merchantName, out.width / 2, 106);
+
+        // Tempel QR Canvas
+        ctx.drawImage(srcCanvas, 108, 145, 424, 424);
+
+        // Footer NMID
+        ctx.fillStyle = "#475569";
+        ctx.font = "600 18px Plus Jakarta Sans, sans-serif";
+        ctx.fillText("NMID: " + SITE_CONFIG.merchantNmid, out.width / 2, 625);
+
+        ctx.fillStyle = "#64748B";
+        ctx.font = "500 15px Plus Jakarta Sans, sans-serif";
+        ctx.fillText("Scan melalui GoPay, OVO, DANA, ShopeePay & Mobile Banking", out.width / 2, 668);
+
+        const link = document.createElement("a");
+        link.download = "QRIS-Zakafi-Support.png";
+        link.href = out.toDataURL("image/png");
+        link.click();
+        showToast("Kartu QRIS berhasil diunduh!");
+      }
+
+      /* =========================================================
+         5. LIQUID GLASS BOTTOM DOCK & SCROLL SPY
+         ========================================================= */
+      let activeDockIndex = 0;
+
+      function setActiveDock(index) {
+        const idx = Math.max(0, Math.min(3, Number(index) || 0));
+        activeDockIndex = idx;
+        const pill = document.getElementById("liquidPill");
+        const items = document.querySelectorAll(".dock-item");
+        if (pill) {
+          pill.style.transform = "translateX(" + idx * 100 + "%)";
+        }
+        items.forEach(function (btn, i) {
+          btn.classList.toggle("active", i === idx);
+        });
+      }
+
+      function setupDockNavigation() {
+        const items = document.querySelectorAll(".dock-item");
+        items.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const targetId = btn.getAttribute("data-target");
+            const index = Number(btn.getAttribute("data-index"));
+            setActiveDock(index);
+            const targetSection = document.getElementById(targetId);
+            if (targetSection) {
+              targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        });
+
+        // Scroll spy ringan agar pill otomatis mengikuti posisi scroll
+        const sections = [
+          document.getElementById("section-qris"),
+          document.getElementById("section-social"),
+          document.getElementById("section-projects"),
+          document.getElementById("section-feedback")
+        ].filter(Boolean);
+
+        window.addEventListener("scroll", function () {
+          const scrollPos = window.scrollY + window.innerHeight * 0.35;
+          let currentIdx = 0;
+          for (let i = 0; i < sections.length; i++) {
+            if (scrollPos >= sections[i].offsetTop) {
+              currentIdx = i;
+            }
+          }
+          if (currentIdx !== activeDockIndex) {
+            setActiveDock(currentIdx);
+          }
+        }, { passive: true });
+      }
+
+      /* =========================================================
+         6. FORM SARAN & KOMPLAIN -> WHATSAPP PREVIEW
+         ========================================================= */
+      let selectedTopic = "Saran Konten";
+
+      function buildWhatsappText() {
+        const nameInput = document.getElementById("senderName");
+        const msgInput = document.getElementById("senderMessage");
+        const name = (nameInput && nameInput.value.trim()) || "Pengunjung Hub";
+        const msg = (msgInput && msgInput.value.trim()) || "(Belum ada isi pesan)";
+
+        return (
+          "Halo Zakafi! 👋\n" +
+          "• Topik: " + selectedTopic + "\n" +
+          "• Dari: " + name + "\n" +
+          "• Pesan:\n" + msg
+        );
+      }
+
+      function updateWaPreview() {
+        const previewEl = document.getElementById("waPreviewText");
+        if (previewEl) {
+          previewEl.textContent = buildWhatsappText();
+        }
+      }
+
+      /* =========================================================
+         7. INISIALISASI SAAT HALAMAN SIAP
+         ========================================================= */
+      document.addEventListener("DOMContentLoaded", function () {
+        // Sinkronisasi konfigurasi ke tampilan
+        const merchantNameEl = document.getElementById("merchantNameText");
+        const merchantNmidEl = document.getElementById("merchantNmidText");
+        const handleWaEl = document.getElementById("handleWa");
+        const linkWaEl = document.getElementById("linkWa");
+        const btnCopyWaEl = document.getElementById("btnCopyWa");
+        const yearEl = document.getElementById("yearNow");
+
+        if (merchantNameEl) merchantNameEl.textContent = SITE_CONFIG.merchantName;
+        if (merchantNmidEl) merchantNmidEl.textContent = SITE_CONFIG.merchantNmid;
+        if (handleWaEl) handleWaEl.textContent = SITE_CONFIG.whatsappDisplay;
+        if (linkWaEl) linkWaEl.href = "https://wa.me/" + SITE_CONFIG.whatsappNumber;
+        if (btnCopyWaEl) btnCopyWaEl.setAttribute("data-copy-target", SITE_CONFIG.whatsappDisplay);
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+        // Tema tersimpan
+        const savedTheme = safeGetStorage("zakafi_theme") || "dark";
+        applyTheme(savedTheme);
+
+        document.querySelectorAll(".theme-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            applyTheme(btn.getAttribute("data-theme-target"));
+          });
+        });
+
+        // Render QRIS Canvas
+        renderQrisCanvas();
+
+        // Tombol Aksi QRIS
+        const btnCopyNmid = document.getElementById("btnCopyNmid");
+        if (btnCopyNmid) {
+          btnCopyNmid.addEventListener("click", function () {
+            copyText(SITE_CONFIG.merchantNmid, "NMID berhasil disalin!");
+          });
+        }
+
+        const btnCopyMerchant = document.getElementById("btnCopyMerchant");
+        if (btnCopyMerchant) {
+          btnCopyMerchant.addEventListener("click", function () {
+            copyText(SITE_CONFIG.merchantName, "Nama merchant disalin!");
+          });
+        }
+
+        const btnDownloadQris = document.getElementById("btnDownloadQris");
+        if (btnDownloadQris) {
+          btnDownloadQris.addEventListener("click", downloadQrisCard);
+        }
+
+        // Tombol Salin Mini (Sosmed & Project)
+        document.querySelectorAll(".btn-copy-mini").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const val = btn.getAttribute("data-copy-target");
+            copyText(val, "Tersalin: " + val);
+          });
+        });
+
+        // Form Topik & Live Preview WA
+        document.querySelectorAll(".topic-pill").forEach(function (pill) {
+          pill.addEventListener("click", function () {
+            document.querySelectorAll(".topic-pill").forEach(function (p) {
+              p.classList.remove("active");
+            });
+            pill.classList.add("active");
+            selectedTopic = pill.getAttribute("data-topic") || "Saran Konten";
+            updateWaPreview();
+          });
+        });
+
+        const senderName = document.getElementById("senderName");
+        const senderMessage = document.getElementById("senderMessage");
+        if (senderName) senderName.addEventListener("input", updateWaPreview);
+        if (senderMessage) senderMessage.addEventListener("input", updateWaPreview);
+        updateWaPreview();
+
+        const btnSendWa = document.getElementById("btnSendWaFeedback");
+        if (btnSendWa) {
+          btnSendWa.addEventListener("click", function () {
+            const msgText = senderMessage ? senderMessage.value.trim() : "";
+            if (!msgText) {
+              showToast("Isi pesan terlebih dahulu ya!");
+              if (senderMessage) senderMessage.focus();
+              return;
+            }
+            const waUrl =
+              "https://wa.me/" +
+              SITE_CONFIG.whatsappNumber +
+              "?text=" +
+              encodeURIComponent(buildWhatsappText());
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+          });
+        }
+
+        // Liquid Glass Dock
+        setupDockNavigation();
+      });
+    })();
+  </script>
+</body>
+</html>
